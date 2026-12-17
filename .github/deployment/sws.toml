@@ -27,6 +27,11 @@ source = "**"
 Cache-Control = "no-cache"
 X-Content-Type-Options = "nosniff"
 Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+# Replaces security-headers' default `frame-ancestors 'self'`. The page's script and
+# style rules are in a <meta> CSP that Astro writes (see astro.config.mjs);
+# frame-ancestors only works when sent as a header.
+Content-Security-Policy = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
 
 # Astro's content-hashed bundles never change.
 [[advanced.headers]]

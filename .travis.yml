@@ -62,6 +62,10 @@ jobs:
           curl -fsS -o /dev/null -D - "$BASE/" | grep -qi '^cache-control: no-cache'
         - |
           curl -fsS -o /dev/null -D - "$BASE/" | grep -qi '^x-content-type-options: nosniff'
+        - |
+          curl -fsS -o /dev/null -D - "$BASE/" | grep -qi "^content-security-policy: frame-ancestors 'none'"
+        - |
+          curl -fsS "$BASE/" | grep -qi '<meta http-equiv="content-security-policy"'
         # Pre-compressed assets from the Dockerfile must be served as-is.
         - |
           curl -fsS -o /dev/null -D - -H 'Accept-Encoding: br' "$BASE/" | grep -qi '^content-encoding: br'

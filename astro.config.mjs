@@ -15,5 +15,35 @@ export default defineConfig({
   },
   devToolbar: {
     enabled: false
+  },
+  // Content-Security-Policy: Astro hashes every script and style it emits and
+  // writes the policy into a <meta http-equiv> tag on each page.
+  // https://docs.astro.build/en/reference/configuration-reference/#securitycsp
+  // frame-ancestors is ignored in a <meta> CSP, so it is sent as a header from
+  // .github/deployment/sws.toml instead.
+  security: {
+    csp: {
+      algorithm: "SHA-256",
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: blob:",
+        "connect-src 'self' data: blob:",
+        "font-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "upgrade-insecure-requests"
+      ],
+      scriptDirective: {
+        resources: ["'self'"]
+      },
+      styleDirective: {
+        resources: [
+          "'self'",
+          // Contact cards set a CSS custom property via style="--brand: …"
+          { resource: "'unsafe-inline'", kind: "attribute" }
+        ]
+      }
+    }
   }
 });
